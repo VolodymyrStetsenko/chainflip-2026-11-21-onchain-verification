@@ -1,5 +1,7 @@
 # Chainflip vault theft, 21 November 2026: on-chain verification
 
+[![verify](https://github.com/VolodymyrStetsenko/chainflip-2026-11-21-onchain-verification/actions/workflows/verify.yml/badge.svg)](https://github.com/VolodymyrStetsenko/chainflip-2026-11-21-onchain-verification/actions/workflows/verify.yml)
+
 Read-only verification of the public record of the theft from Chainflip's Bitcoin and Ethereum vaults: Ethereum,
 Bitcoin and the Chainflip State Chain. The script recomputes every fact below from chain data and checks it.
 It writes [results/verification.md](results/verification.md) (32 checks) and
