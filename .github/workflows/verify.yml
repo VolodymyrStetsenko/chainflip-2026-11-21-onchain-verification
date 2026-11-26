@@ -1,0 +1,30 @@
+name: verify
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Verify against public endpoints
+        env:
+          ETH_RPC_URL: https://rpc.mevblocker.io
+        run: python3 verify.py
+      - name: Publish results
+        if: always()
+        run: if [ -f results/verification.md ]; then cat results/verification.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: results
+          path: results/
